@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A neighbor outside the finite domain is absent, including when a negative offset would cross a coordinate axis.",
+      "clause": "honeycomb-adjacency",
+      "conclusion": "There are precisely three A-to-B offset choices before restriction. Reversing the roles for a B endpoint gives the same undirected adjacency.",
+      "definitions": "Boolean false denotes color A and Boolean true denotes color B. Adding one to the coordinate of the B endpoint encodes the corresponding negative offset from A.",
+      "dependencies": "Section Two and Definition Three supply the graph and its use in proposals. Lean uses a Boolean adjacency test over the enumerated vertices.",
+      "hypotheses": "The source starts with integer coordinates. On the induced domain both coordinates are nonnegative, so representing its vertices by naturals preserves every allowed edge.",
+      "nonvacuity": "The origin of color A and its same-coordinate neighbor of color B both belong to the uncut enclosure of size one.",
+      "quantifiers": "Both colors and every vertex of the restricted graph use the same local neighbor test.",
+      "scope_and_credit": "The graph and coordinate convention come from Cloitre’s preprint and are the graph used in both cut runs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Depth zero keeps the uncut triangle. When the kernel index is one less than the enclosure, the second cut is exactly at the maximal allowed depth.",
+      "clause": "strict-triangle-cuts",
+      "conclusion": "Moving the depth to the left side gives the source inequality without subtracting naturals, and the strict inequality retains exactly the intended vertices.",
+      "definitions": "The product of the two colors and the two coordinate ranges is filtered by the strict triangle bound and the strict bound on the colored linear weight.",
+      "dependencies": "Section Four, subsection One defines the truncated triangles and starts both runs at the same seed. The finite product uses the strict sum bound to justify the coordinate ranges.",
+      "hypotheses": "An enclosure has positive size and a cut depth between zero and that size. A kernel index below the enclosure makes both its own cut and the next cut admissible.",
+      "nonvacuity": "The seed has both coordinates and color weight zero. For every positive enclosure and admissible depth its two strict inequalities hold.",
+      "quantifiers": "The definition works for each permitted enclosure size and for both successive natural cut depths.",
+      "scope_and_credit": "These are the two adjacent truncated triangles of Equation Seventeen from Cloitre’s paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Time zero counts the seed once. Previously born or blocked vertices cannot reenter the current births, and a round without births produces no later births.",
+      "clause": "synchronous-first-touch",
+      "conclusion": "Exactly one proposal makes an intact vertex a current birth. A positive count marks it touched, so two or three proposals permanently block it and no proposal leaves it intact.",
+      "definitions": "The first component contains vertices born in the current round. The second contains the seed and all vertices previously reached by any positive proposal count.",
+      "dependencies": "Definition Three specifies birth times, blocking and single emission. Remark Four supplies finiteness of the resulting birth polynomials in finite domains.",
+      "hypotheses": "Only the current births propose and only in-domain intact vertices can change state. Each distinct adjacent emitter contributes one proposal.",
+      "nonvacuity": "Both eligible domains contain the seed and their recurrences produce a well-defined birth count even when no further births occur.",
+      "quantifiers": "For each cut and each natural time, the recurrence begins at time zero and updates from the previous round as a whole.",
+      "scope_and_credit": "The count of current births is the coefficient of the corresponding time in Cloitre’s birth polynomial for each cut.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree zero the signed difference is one by Lemma Seventeen, and the enclosure of size one is allowed for the zero-index kernel.",
+      "clause": "signed-kernel-readout",
+      "conclusion": "Equality of the natural counts is equivalent to zero for their signed integer difference at that shifted time.",
+      "definitions": "The coefficient of the kernel is the wider-domain birth count minus the narrower-domain birth count at the coefficient degree plus the initial delay.",
+      "dependencies": "Equation Seventeen fixes the order of the two cuts and the delay. Lemma Seventeen shows the resulting polynomial is independent of the dyadic enclosure.",
+      "hypotheses": "The strict index bound makes the next cut legal and makes twice the enclosure minus the index and one nonnegative, so the natural time has the stated value.",
+      "nonvacuity": "Powers of two are unbounded, so each kernel index has an eligible enclosure. Lemma Seventeen guarantees the readout at every such enclosure agrees.",
+      "quantifiers": "For every nonnegative kernel index and coefficient degree, the readout applies at every power-of-two enclosure strictly greater than the kernel index.",
+      "scope_and_credit": "The kernel is Cloitre’s signed difference for a truncated triangle, defined separately from the consecutive-cone difference used to state the support consequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero contributes the constant polynomial one. Finitely many smaller positive indices can be absorbed by increasing an asymptotic constant to a positive integer.",
+      "clause": "uniform-linear-degree-bound",
+      "conclusion": "The birth counts agree at all eligible tail degrees. Individually those equalities are upper bounds on the kernel degrees, and maximizing gives the running linear bound.",
+      "definitions": "The running maximum takes the degrees of kernels from index zero through the given index. The degree of each kernel is defined because its constant coefficient is one.",
+      "dependencies": "Lemma Seventeen provides the zero-index value and enclosure independence. Maximizing the individual bounds recovers the Section Nine statement with no extra asymptotic assumption.",
+      "hypotheses": "The kernel index is below the dyadic enclosure and the tested coefficient degree is strictly above the constant times the kernel index.",
+      "nonvacuity": "Every natural kernel index admits an enclosure, and the degree condition leaves arbitrarily large degrees to test. Finiteness in each index does not settle the uniform bound.",
+      "quantifiers": "There is one positive integer constant before all choices of dyadic exponent, kernel index and coefficient degree.",
+      "scope_and_credit": "This is the standalone linear upper bound raised by Benoît Cloitre in Section Nine. The proof of eventual column periodicity and the finite checks address separate claims.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5d266264fb7330f905fdcd4315a778bd787caa1b42a1d33137602d149c301555",
+  "repository": "lean4human/L4H-20261211-091528-39B7-CloitreVToothpickKernelDegreeBound",
+  "reviewer_operation": "site-review-ZWwACZAoPtITPYY1htyH8oITr5kISzcw6Bq0ts5VbS8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The last sentence of the degree paragraph in Section Nine asks for a linear upper bound on the running maximum defined at the end of subsection Five of Section Four. The manuscript preserves the full index range and the single uniform constant. Its cut, seed, proposal rule, sign and time shift match Definition Three and Equation Seventeen. Lemma Seventeen makes the coefficient test independent of enclosure and handles the zero index. The stated improvement to the support estimate is a consequence of the bound. The adjacent prompt about periodic prefixes and the finite observations in Appendix B have their own mathematical scope.",
+  "source_digest": "d9d701059bf2dad407be79bfceef163fc275d8efd2fb6a623bc816c35f3c936b",
+  "target_id": "proposition"
+}
