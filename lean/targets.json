@@ -24,6 +24,30 @@
           "value": "线性上界将通过定理三十四，把二幂尺度处相邻锥出生多项式之差的支撑大小估计，从二幂指数的立方改进为二次。"
         }
       },
+      "review": {
+        "boundary_cases": "The adjacent cut may have depth equal to the enclosure size. The enclosure of size one has kernel index zero. The degree equal to the proposed upper bound remains unrestricted.",
+        "correspondence": {
+          "conclusion": "At every degree strictly greater than the bound for its index, the kernel coefficient vanishes. Lean tests that signed difference for zero by equating the two natural birth counts.",
+          "correspondence": "The zero-index kernel is one. The asymptotic bound can be enlarged for the finitely many smaller positive indices, and maximizing the resulting individual linear bounds recovers the same bound for the running maximum.",
+          "definitions": "Definition Three gives the synchronous first-touch growth on the honeycomb graph. Section Four specifies the strict cuts and defines each signed kernel by subtracting the narrower birth polynomial from the wider one and removing the initial delay.",
+          "hypotheses": "A single positive integer constant precedes the universal quantifiers. The kernel index and coefficient degree are nonnegative, and each legal enclosure is a power of two strictly greater than the kernel index.",
+          "reviewer": "site-review-ZWwACZAoPtITPYY1htyH8oITr5kISzcw6Bq0ts5VbS8",
+          "scope": "This target covers the proposed linear degree bound. The quadratic support bound in Section Nine is a consequence of this claim. The subsequent question about vanishing prefix corrections has its own statement and record.",
+          "source_statement": "Section Nine on page thirty asks for a linear upper bound on the maximum degree of the kernels from index zero through the given index. Section Four defines this maximum after Lemma Seventeen."
+        },
+        "dependencies": "Equation Seventeen identifies the signed difference and delay. Lemma Seventeen establishes a polynomial with constant term one and independence of the dyadic enclosure. Theorem Thirty-Four explains the support consequence.",
+        "domains": "The full graph has two vertex colors over integer coordinates. The cut keeps both coordinates nonnegative and less than the enclosure size by their strict sum bound, so the finite natural-coordinate enumeration has exactly the required vertices.",
+        "evidence": {
+          "audit_sha256": "c38d240c2bc85fe2af4b08c6930055c6b3a1d662b2f62ce8809c13bb992f8ca1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5d266264fb7330f905fdcd4315a778bd787caa1b42a1d33137602d149c301555"
+        },
+        "nonvacuity": "Every kernel index has a larger dyadic enclosure, and for any fixed positive constant and index there are arbitrarily large eligible coefficient degrees. Individual finite domains alone do not provide one uniform constant.",
+        "preparer": "site-publication-5eb21be88c226a1719c9fceb76ce8ae33df86583",
+        "reviewer": "site-review-ZWwACZAoPtITPYY1htyH8oITr5kISzcw6Bq0ts5VbS8",
+        "source_sha256": "d9d701059bf2dad407be79bfceef163fc275d8efd2fb6a623bc816c35f3c936b",
+        "target_digest": "f87295384f5791d061856b50c63103282ceb441eb51e24ea082a66766fd42ff8"
+      },
       "source": {
         "authors": [
           "Benoît Cloitre"
@@ -34,7 +58,7 @@
         "revision": "5eb21be88c226a1719c9fceb76ce8ae33df86583",
         "sha256": "d9d701059bf2dad407be79bfceef163fc275d8efd2fb6a623bc816c35f3c936b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f87295384f5791d061856b50c63103282ceb441eb51e24ea082a66766fd42ff8"
     }
   }

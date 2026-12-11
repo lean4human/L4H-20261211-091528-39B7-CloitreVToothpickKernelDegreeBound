@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The vertices of the honeycomb graph are $A(x,y)=(0,x,y)$ and $B(x,y)=(1,x,y)$ for $x,y\\in\\mathbb Z$. The three neighbors of $A(x,y)$ are $B(x,y)$, $B(x-1,y)$, and $B(x,y-1)$.",
+      "id": "honeycomb-adjacency",
+      "lean_fragment": "  let Vertex := Bool × ℕ × ℕ\n  let aToB (a b : Vertex) : Bool :=\n    ((a.2.1 == b.2.1) && (a.2.2 == b.2.2)) ||\n      ((a.2.1 == b.2.1 + 1) && (a.2.2 == b.2.2)) ||\n      ((a.2.1 == b.2.1) && (a.2.2 == b.2.2 + 1))\n  let adjacent (u v : Vertex) : Bool :=\n    if u.1 = true then (v.1 == false) && aToB v u\n    else (v.1 == true) && aToB u v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For integers $M\\ge 1$ and $0\\le d\\le M$, restrict to the induced graph on\n$$\n\\Omega_{M,d}=\\{(p,x,y):p\\in\\{0,1\\},\\ x,y\\in\\mathbb Z_{\\ge 0},\\ x+y<M,\\ 2x+y+p<2M-d\\}.\n$$",
+      "id": "strict-triangle-cuts",
+      "lean_fragment": "  let domain (M d : ℕ) : Finset Vertex :=\n    let box := (Finset.univ : Finset Bool).product ((Finset.range M).product (Finset.range M))\n    box.filter (fun v =>\n      let p : ℕ := if v.1 = true then 1 else 0\n      v.2.1 + v.2.2 < M ∧ 2 * v.2.1 + v.2.2 + p + d < 2 * M)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At time zero only the seed $A(0,0)$ is born. At time $t+1$, each vertex born at time $t$ sends one proposal to each of its neighbors in the domain. A vertex that has neither been born nor been blocked is born if it receives exactly one proposal in that round and is permanently blocked if it receives two or three. A vertex that receives none remains intact. Born and blocked vertices ignore all later proposals. Let $L_{M,d}(z)$ be the sum of $z^t$ over all vertices born at time $t$, for all $t\\ge 0$.",
+      "id": "synchronous-first-touch",
+      "lean_fragment": "  let birthCount (M d t : ℕ) : ℕ :=\n    let vertices := domain M d\n    let seed : Vertex := (false, 0, 0)\n    let seeds := vertices.filter (fun v => v = seed)\n    let step (state : Finset Vertex × Finset Vertex) : Finset Vertex × Finset Vertex :=\n      let intact := vertices \\ state.2\n      let proposals (v : Vertex) : ℕ := (state.1.filter (fun u => adjacent u v = true)).card\n      (intact.filter (fun v => proposals v = 1),\n        state.2 ∪ (intact.filter (fun v => 0 < proposals v)))\n    let stateAt : ℕ → Finset Vertex × Finset Vertex :=\n      Nat.rec (motive := fun _ => Finset Vertex × Finset Vertex)\n        (seeds, seeds) (fun _ previous => step previous)\n    (stateAt t).1.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $c\\ge 0$, choose any power of two $M>c$. Equation Seventeen defines the signed kernel\n$$\nE_c(z)=z^{-(2M-c-1)}\\bigl(L_{M,c}(z)-L_{M,c+1}(z)\\bigr).\n$$\nLemma Seventeen shows that this is a polynomial in $\\mathbb Z[z]$ with constant term one and is independent of the choice of $M$. Thus the coefficient of degree $j$ is the difference of the two birth counts at time $2M-c-1+j$.",
+      "id": "signed-kernel-readout",
+      "lean_fragment": "      let M : ℕ := 2 ^ b\n      let t : ℕ := 2 * M - (c + 1) + j\n      birthCount M c t = birthCount M (c + 1) t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each nonnegative integer $n$, let $J_n$ be the largest degree among the kernel polynomials $E_0,\\ldots,E_n$ defined below. Is $J_n=O(n)$ as $n\\to\\infty$?\n\nEquivalently, is there a single positive integer $K$ such that $\\deg E_c\\le Kc$ for every integer $c\\ge 0$? In coefficient form, the question is whether\n$$\n\\exists K\\in\\mathbb{Z}_{>0}\\quad\n\\forall c,j\\in\\mathbb{Z}_{\\ge 0},\\quad j>Kc\\ \\Longrightarrow\\ [z^j]E_c(z)=0.\n$$\nThe equivalence uses $E_0=1$. A bound valid for sufficiently large $n$ can be extended to all positive $n$ by increasing the constant to cover the finitely many smaller indices.",
+      "id": "uniform-linear-degree-bound",
+      "lean_fragment": "  ∃ K : ℕ, 0 < K ∧\n    ∀ b c j : ℕ, c < (2 : ℕ) ^ b → K * c < j →\n      let M : ℕ := 2 ^ b\n      let t : ℕ := 2 * M - (c + 1) + j\n      birthCount M c t = birthCount M (c + 1) t",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5eb21be88c226a1719c9fceb76ce8ae33df86583",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the proposed linear bound as a single positive integer constant that applies to every kernel. Beyond that bound, the two adjacent cuts have equal birth counts at the corresponding time.",
+      "credit": "Benoît Cloitre raised the linear degree question in Section Nine of On the V-toothpick sequence. His Lemma Seventeen proves a quadratic bound, and Appendix B reports a finite check of a sharper bound.",
+      "motivation": "A linear upper bound for the maximum degree of the kernels would turn the cubic support bound for differences of consecutive cone birth polynomials into a quadratic bound in the dyadic exponent, by Theorem Thirty-Four.",
+      "statement": "For each nonnegative integer $n$, let $J_n$ be the largest degree among the kernel polynomials $E_0,\\ldots,E_n$ defined below. Is $J_n=O(n)$ as $n\\to\\infty$?\n\nEquivalently, is there a single positive integer $K$ such that $\\deg E_c\\le Kc$ for every integer $c\\ge 0$? In coefficient form, the question is whether\n$$\n\\exists K\\in\\mathbb{Z}_{>0}\\quad\n\\forall c,j\\in\\mathbb{Z}_{\\ge 0},\\quad j>Kc\\ \\Longrightarrow\\ [z^j]E_c(z)=0.\n$$\nThe equivalence uses $E_0=1$. A bound valid for sufficiently large $n$ can be extended to all positive $n$ by increasing the constant to cover the finitely many smaller indices.",
+      "title": "Do the degrees of Cloitre’s V-toothpick kernels grow at most linearly?"
+    },
+    "zh": {
+      "contribution": "本题把所问的线性界表述为一个适用于所有核多项式的统一正整数常数。超过该常数给出的次数界后，两个相邻切口在对应时刻的出生数相等。",
+      "credit": "Benoît Cloitre 在《论 V 形牙签数列》第九节提出线性次数界问题。同一预印本的引理十七证明了二次上界，附录乙报告了较强次数界的有限计算。",
+      "motivation": "若核多项式最大次数具有线性上界，由定理三十四可把二幂尺度下相邻锥出生多项式之差的支撑大小，从关于二幂指数的三次上界改进为二次上界。",
+      "statement": "对每个非负整数 $n$，令 $J_n$ 为下文定义的核多项式 $E_0,\\ldots,E_n$ 的最大次数。当 $n\\to\\infty$ 时，是否有 $J_n=O(n)$？\n\n等价地，是否存在一个统一的正整数 $K$，使每个整数 $c\\ge 0$ 都满足 $\\deg E_c\\le Kc$？用系数表示，问题是下式是否成立：\n$$\n\\exists K\\in\\mathbb{Z}_{>0}\\quad\n\\forall c,j\\in\\mathbb{Z}_{\\ge 0},\\quad j>Kc\\ \\Longrightarrow\\ [z^j]E_c(z)=0.\n$$\n这里用到 $E_0=1$。如果次数界只对充分大的 $n$ 成立，可以增大常数，使它也覆盖其余有限个正整数指标。",
+      "title": "Cloitre 的 V 形牙签核多项式次数是否至多线性增长？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-091528-39B7-CloitreVToothpickKernelDegreeBound",
+  "review_scope": {
+    "boundary_cases": "The adjacent cut may have depth equal to the enclosure size. The enclosure of size one has kernel index zero. The degree equal to the proposed upper bound remains unrestricted.",
+    "correspondence": {
+      "conclusion": "At every degree strictly greater than the bound for its index, the kernel coefficient vanishes. Lean tests that signed difference for zero by equating the two natural birth counts.",
+      "correspondence": "The zero-index kernel is one. The asymptotic bound can be enlarged for the finitely many smaller positive indices, and maximizing the resulting individual linear bounds recovers the same bound for the running maximum.",
+      "definitions": "Definition Three gives the synchronous first-touch growth on the honeycomb graph. Section Four specifies the strict cuts and defines each signed kernel by subtracting the narrower birth polynomial from the wider one and removing the initial delay.",
+      "hypotheses": "A single positive integer constant precedes the universal quantifiers. The kernel index and coefficient degree are nonnegative, and each legal enclosure is a power of two strictly greater than the kernel index.",
+      "reviewer": "site-review-ZWwACZAoPtITPYY1htyH8oITr5kISzcw6Bq0ts5VbS8",
+      "scope": "This target covers the proposed linear degree bound. The quadratic support bound in Section Nine is a consequence of this claim. The subsequent question about vanishing prefix corrections has its own statement and record.",
+      "source_statement": "Section Nine on page thirty asks for a linear upper bound on the maximum degree of the kernels from index zero through the given index. Section Four defines this maximum after Lemma Seventeen."
+    },
+    "dependencies": "Equation Seventeen identifies the signed difference and delay. Lemma Seventeen establishes a polynomial with constant term one and independence of the dyadic enclosure. Theorem Thirty-Four explains the support consequence.",
+    "domains": "The full graph has two vertex colors over integer coordinates. The cut keeps both coordinates nonnegative and less than the enclosure size by their strict sum bound, so the finite natural-coordinate enumeration has exactly the required vertices.",
+    "nonvacuity": "Every kernel index has a larger dyadic enclosure, and for any fixed positive constant and index there are arbitrarily large eligible coefficient degrees. Individual finite domains alone do not provide one uniform constant.",
+    "preparer": "site-publication-5eb21be88c226a1719c9fceb76ce8ae33df86583",
+    "reviewer": "site-review-ZWwACZAoPtITPYY1htyH8oITr5kISzcw6Bq0ts5VbS8",
+    "source_sha256": "d9d701059bf2dad407be79bfceef163fc275d8efd2fb6a623bc816c35f3c936b",
+    "target_digest": "f87295384f5791d061856b50c63103282ceb441eb51e24ea082a66766fd42ff8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Benoît Cloitre"
+    ],
+    "locator": "Section Nine, page thirty, the final sentence of the paragraph on degree bounds.",
+    "path": "README.md",
+    "prior_credit": "Benoît Cloitre posed the linear upper bound and established the quadratic upper bound in Lemma Seventeen of the same preprint.",
+    "revision": "5eb21be88c226a1719c9fceb76ce8ae33df86583",
+    "sha256": "d9d701059bf2dad407be79bfceef163fc275d8efd2fb6a623bc816c35f3c936b"
+  },
+  "source_digest": "d9d701059bf2dad407be79bfceef163fc275d8efd2fb6a623bc816c35f3c936b",
+  "sources": {
+    "README.md": {
+      "sha256": "d9d701059bf2dad407be79bfceef163fc275d8efd2fb6a623bc816c35f3c936b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let Vertex := Bool × ℕ × ℕ\n  let aToB (a b : Vertex) : Bool :=\n    ((a.2.1 == b.2.1) && (a.2.2 == b.2.2)) ||\n      ((a.2.1 == b.2.1 + 1) && (a.2.2 == b.2.2)) ||\n      ((a.2.1 == b.2.1) && (a.2.2 == b.2.2 + 1))\n  let adjacent (u v : Vertex) : Bool :=\n    if u.1 = true then (v.1 == false) && aToB v u\n    else (v.1 == true) && aToB u v\n  let domain (M d : ℕ) : Finset Vertex :=\n    let box := (Finset.univ : Finset Bool).product ((Finset.range M).product (Finset.range M))\n    box.filter (fun v =>\n      let p : ℕ := if v.1 = true then 1 else 0\n      v.2.1 + v.2.2 < M ∧ 2 * v.2.1 + v.2.2 + p + d < 2 * M)\n  let birthCount (M d t : ℕ) : ℕ :=\n    let vertices := domain M d\n    let seed : Vertex := (false, 0, 0)\n    let seeds := vertices.filter (fun v => v = seed)\n    let step (state : Finset Vertex × Finset Vertex) : Finset Vertex × Finset Vertex :=\n      let intact := vertices \\ state.2\n      let proposals (v : Vertex) : ℕ := (state.1.filter (fun u => adjacent u v = true)).card\n      (intact.filter (fun v => proposals v = 1),\n        state.2 ∪ (intact.filter (fun v => 0 < proposals v)))\n    let stateAt : ℕ → Finset Vertex × Finset Vertex :=\n      Nat.rec (motive := fun _ => Finset Vertex × Finset Vertex)\n        (seeds, seeds) (fun _ previous => step previous)\n    (stateAt t).1.card\n  ∃ K : ℕ, 0 < K ∧\n    ∀ b c j : ℕ, c < (2 : ℕ) ^ b → K * c < j →\n      let M : ℕ := 2 ^ b\n      let t : ℕ := 2 * M - (c + 1) + j\n      birthCount M c t = birthCount M (c + 1) t\n",
+    "state": "preparing",
+    "target_digest": "f87295384f5791d061856b50c63103282ceb441eb51e24ea082a66766fd42ff8"
+  },
+  "target_id": "proposition"
+}
