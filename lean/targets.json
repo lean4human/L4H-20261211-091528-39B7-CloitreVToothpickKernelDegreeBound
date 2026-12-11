@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-091528-39B7-CloitreVToothpickKernelDegreeBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each nonnegative integer $n$, let $J_n$ be the largest degree among the kernel polynomials $E_0,\\ldots,E_n$ defined below. Is $J_n=O(n)$ as $n\\to\\infty$?\n\nEquivalently, is there a single positive integer $K$ such that $\\deg E_c\\le Kc$ for every integer $c\\ge 0$? In coefficient form, the question is whether\n$$\n\\exists K\\in\\mathbb{Z}_{>0}\\quad\n\\forall c,j\\in\\mathbb{Z}_{\\ge 0},\\quad j>Kc\\ \\Longrightarrow\\ [z^j]E_c(z)=0.\n$$\nThe equivalence uses $E_0=1$. A bound valid for sufficiently large $n$ can be extended to all positive $n$ by increasing the constant to cover the finitely many smaller indices.",
+          "title": "Do the degrees of Cloitre’s V-toothpick kernels grow at most linearly?",
+          "value": "A linear bound would improve the support estimate for differences of consecutive cone birth polynomials at dyadic scales from cubic to quadratic in the dyadic exponent, via Theorem Thirty-Four."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $n$，令 $J_n$ 为下文定义的核多项式 $E_0,\\ldots,E_n$ 的最大次数。当 $n\\to\\infty$ 时，是否有 $J_n=O(n)$？\n\n等价地，是否存在一个统一的正整数 $K$，使每个整数 $c\\ge 0$ 都满足 $\\deg E_c\\le Kc$？用系数表示，问题是下式是否成立：\n$$\n\\exists K\\in\\mathbb{Z}_{>0}\\quad\n\\forall c,j\\in\\mathbb{Z}_{\\ge 0},\\quad j>Kc\\ \\Longrightarrow\\ [z^j]E_c(z)=0.\n$$\n这里用到 $E_0=1$。如果次数界只对充分大的 $n$ 成立，可以增大常数，使它也覆盖其余有限个正整数指标。",
+          "title": "Cloitre 的 V 形牙签核多项式次数是否至多线性增长？",
+          "value": "线性上界将通过定理三十四，把二幂尺度处相邻锥出生多项式之差的支撑大小估计，从二幂指数的立方改进为二次。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Benoît Cloitre"
+        ],
+        "locator": "Section Nine, page thirty, the final sentence of the paragraph on degree bounds.",
+        "path": "README.md",
+        "prior_credit": "Benoît Cloitre posed the linear upper bound and established the quadratic upper bound in Lemma Seventeen of the same preprint.",
+        "revision": "5eb21be88c226a1719c9fceb76ce8ae33df86583",
+        "sha256": "d9d701059bf2dad407be79bfceef163fc275d8efd2fb6a623bc816c35f3c936b"
+      },
+      "state": "preparing",
+      "target_digest": "f87295384f5791d061856b50c63103282ceb441eb51e24ea082a66766fd42ff8"
+    }
+  }
 }
